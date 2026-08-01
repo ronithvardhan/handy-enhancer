@@ -20,7 +20,7 @@
 
 ## 🧠 The Problem
 
-You use **[Handy](https://github.com/KhushrajRathod/HandyAI)** for voice dictation — it's open-source, offline, and free. But Whisper gives you *raw* transcription:
+You use **[Handy](https://github.com/KhushrajRathod/HandyAI)** for voice dictation — it's open-source, offline, and free. But gives you *raw* transcription:
 
 > "um so basically i want to like understand how uh transformers work in deep learning you know like the attention thing"
 
