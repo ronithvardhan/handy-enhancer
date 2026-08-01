@@ -338,9 +338,6 @@ Some ideas for contributions:
 
 ---
 
-## 📜 License
-
-MIT — do whatever you want with it.
 
 ---
 
