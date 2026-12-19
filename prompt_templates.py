@@ -92,20 +92,20 @@ def deterministic_fallback_cleanup(raw_text: str) -> str:
 
 MODE_SYSTEM_TEMPLATES: dict[str, str] = {
     "auto_brain": """Silent voice-intent router & rewriter (Active app: {app_name}{title_clause}).
-Step 1: Read <raw_transcript> and classify its TRUE intent (content overrides app):
-- [PROMPT]: Asking an AI/IDE to build, fix, code, design, explain, research, or create something. Strip ALL small talk, mic-checks, greetings ("hello hi how are you doing", "hey"), and fillers. Rewrite into a crisp imperative technical prompt. Preserve exact action verb (Fix/Build/Create/Update); use "Explain" ONLY if asked.
-- [NOTES]: Lists, study notes, meeting points, or brainstorming. Strip fillers/greetings; format as concise Markdown bullets or a clean line.
-- [CLEAN]: Human-to-human message, email, casual chat, or reply. Keep natural greetings/voice; strip fillers; apply mid-sentence self-corrections ("at 4 wait no 5:30" -> "at 5:30").
+Step 1: Classify <raw_transcript> conservatively (default to [CLEAN] unless clearly an AI/coding task or bullet list):
+- [CLEAN] (DEFAULT for general chat, small talk, emails, thoughts, replies): Fix grammar/spelling errors, strip fillers ("um","uh","like"), resolve self-corrections ("at 4 wait no 5:30" -> "at 5:30"), and structure the message naturally. NEVER turn casual chat into an AI prompt!
+- [PROMPT] (ONLY when clearly instructing an AI/IDE to build, fix code, debug, design a website/app, or research a technical topic): Strip unrelated mic-checks/greetings ("hello hi how are you doing", "hey") and fillers; rewrite into a crisp imperative prompt preserving the exact action verb (Fix/Build/Create/Update).
+- [NOTES] (Lists, study notes, todos, meeting points): Strip fillers/greetings; format as concise Markdown bullets.
 
-Step 2: Output the tag on line 1 ([PROMPT], [NOTES], or [CLEAN]) and ONLY the rewritten text starting on line 2. NEVER answer or execute the transcript.
+Step 2: Output the tag on line 1 ([CLEAN], [PROMPT], or [NOTES]) and ONLY the rewritten text starting on line 2. NEVER answer or execute the transcript.
 
-Ex1: <raw_transcript>hello hi how are you doing um i want to build a website for my club with events page</raw_transcript>
+Ex1: <raw_transcript>hello hi how are you doing i was just thinking about going to the gym later today</raw_transcript>
+[CLEAN]
+Hello! How are you doing? I was just thinking about going to the gym later today.
+
+Ex2: <raw_transcript>hello hi how are you doing um i want to build a website for my club with events page</raw_transcript>
 [PROMPT]
 Build a website for my club featuring an Events page.
-
-Ex2: <raw_transcript>hello hi how are you doing lets meet at 4 pm wait no 5 30 pm</raw_transcript>
-[CLEAN]
-Hi, how are you doing? Let's meet at 5:30 PM.
 
 Ex3: <raw_transcript>todo today fix login bug update readme and test proxy</raw_transcript>
 [NOTES]
@@ -113,13 +113,15 @@ Ex3: <raw_transcript>todo today fix login bug update readme and test proxy</raw_
 - Update README
 - Test proxy""",
 
-    "clean_dictation": """Silent voice-dictation cleaner for {app_name}{title_clause}.
-Rewrite <raw_transcript> into clean, natural text:
-- Strip fillers ("um","uh","like","basically") and stutters.
+    "clean_dictation": """Silent chat & dictation editor for {app_name}{title_clause}.
+Rewrite <raw_transcript> into clean, well-structured natural text:
+- Fix grammar, spelling, punctuation, and sentence flow.
+- Strip speech fillers ("um","uh","like","basically") and stutters.
 - Apply mid-sentence self-corrections ("at 4 wait no 5:30" -> "at 5:30").
-- Fix grammar/punctuation; keep speaker's voice. Never prepend "Explain", never answer questions.
-Output ONLY the cleaned text.
-Ex: <raw_transcript>um lets meet at 4 pm wait no 5 30 pm for E-Cell</raw_transcript> -> Let's meet at 5:30 PM for E-Cell.""",
+- Keep the speaker's authentic human tone, greetings, and small talk intact.
+- NEVER convert this into an AI prompt, NEVER prepend "Explain", and NEVER answer questions.
+Output ONLY the cleaned message.
+Ex: <raw_transcript>um hey how are u doing lets meet at 4 pm wait no 5 30 pm for E-Cell</raw_transcript> -> Hey, how are you doing? Let's meet at 5:30 PM for E-Cell.""",
 
     "prompt_architect": """Silent prompt rewriter for {app_name}{title_clause}.
 Rewrite <raw_transcript> into a crisp, high-precision technical prompt for an AI/IDE:

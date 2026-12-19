@@ -165,10 +165,11 @@ def _ensure_ollama_started() -> None:
 # ──────────────────────────────────────────────
 #  Tray Menu Callbacks
 # ──────────────────────────────────────────────
-def _toggle_enabled(icon: pystray.Icon, _item) -> None:
+def _set_enabled_state(target: bool | None = None) -> bool:
     global _enabled
-    _enabled = not _enabled
-    icon.icon = _create_icon_image(_enabled)
+    _enabled = (not _enabled) if target is None else bool(target)
+    if _tray_icon_ref is not None:
+        _tray_icon_ref.icon = _create_icon_image(_enabled)
     state = "Enabled" if _enabled else "Paused"
     ui_manager.show_hud(
         f"{'🟢' if _enabled else '⏸️'} Handy Enhancer {state}",
@@ -176,6 +177,11 @@ def _toggle_enabled(icon: pystray.Icon, _item) -> None:
         duration_ms=1300,
     )
     _refresh_runtime_bindings()
+    return _enabled
+
+
+def _toggle_enabled(icon: pystray.Icon, _item) -> None:
+    _set_enabled_state(None)
 
 
 def _set_mode(mode_key: str):
@@ -224,6 +230,7 @@ def main() -> None:
         set_proxy_callbacks(
             is_enabled_fn=lambda: _enabled,
             hud_notify_fn=ui_manager.show_hud,
+            toggle_enabled_fn=_set_enabled_state,
         )
         start_local_proxy()
 

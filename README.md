@@ -132,10 +132,11 @@ $shortcut.Save()
 
 | Action | Shortcut / Access | What Happens |
 |---|---|---|
-| **1-Step Voice Enhance** | **`Left Ctrl + Left Shift`** *(via Handy)* | Speak → release → AI Brain classifies & pastes enhanced text directly |
+| **Handy ONLY (Raw Speech)** | **`Left Ctrl + Left Shift`** | Fast raw transcription via Handy without AI enhancement |
+| **Handy + AI Enhancer (1-Step)** | **`Left Ctrl + Left Alt + Left Shift`** | Speak → release → AI Brain classifies & pastes enhanced text directly |
 | **Rewrite Text Anywhere** | **`Right Shift + Left Ctrl`** | Rewrites highlighted text (or active prompt box) without overwriting your clipboard |
 | **Instant Undo** | **`Ctrl + Alt + Z`** | Reverts the last enhancement back to original text |
-| **24h Web Dashboard** | `http://127.0.0.1:11435/dashboard` *(or Tray → 🌐 Open Dashboard)* | Test prompts, inspect Raw vs. Enhanced, check errors/latencies |
+| **24h Web Dashboard + On/Off** | `http://127.0.0.1:11435/dashboard` *(or Tray → 🌐 Open Dashboard)* | Toggle Enhancer On/Off, test prompts, inspect Raw vs. Enhanced & errors |
 | **Customize Everything** | Tray → **⚙️ Control Center** | Change models, hotkeys, dictionary, snippets, app overrides, Hybrid Cloud API |
 | **1-Click Restart** | Double-click **`Restart_Handy_Enhancer.bat`** | Cleanly restarts the background daemon and opens the Dashboard |
 

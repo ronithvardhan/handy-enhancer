@@ -238,7 +238,8 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <h1>🎙️ Handy Enhancer v3.0 — Dashboard</h1>
       <p>Inspect enhancements, test prompts directly, and catch errors. All entries auto-delete after 24 hours.</p>
     </div>
-    <div class="badges">
+    <div class="badges" style="align-items:center;">
+      <button id="btn-toggle" class="secondary" onclick="toggleEnhancer()" style="padding:5px 12px;border-radius:999px;font-size:12px;">⏸ Pause Enhancer</button>
       <span class="badge ok" id="b-status">● Active</span>
       <span class="badge" id="b-model">model: …</span>
       <span class="badge" id="b-count">0 items</span>
@@ -327,11 +328,25 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       const statusBadge = document.getElementById('b-status');
       statusBadge.textContent = data.enabled ? '● Active' : '⏸ Paused';
       statusBadge.className = 'badge ' + (data.enabled ? 'ok' : 'ttl');
+      const toggleBtn = document.getElementById('btn-toggle');
+      toggleBtn.textContent = data.enabled ? '⏸ Turn Off Enhancer' : '▶ Turn On Enhancer';
+      toggleBtn.className = data.enabled ? 'danger' : '';
       window._retentionHours = data.retention_hours || 24;
       renderFeed();
     } catch (e) {
       document.getElementById('b-status').textContent = '● Offline';
       document.getElementById('b-status').className = 'badge err';
+    }
+  }
+
+  async function toggleEnhancer() {
+    const btn = document.getElementById('btn-toggle');
+    btn.disabled = true;
+    try {
+      await fetch('/api/toggle', { method: 'POST' });
+      await fetchHistory();
+    } finally {
+      btn.disabled = false;
     }
   }
 

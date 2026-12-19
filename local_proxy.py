@@ -31,6 +31,7 @@ PROXY_MODEL_ID = "handy-enhancer-v2"
 HANDY_PROMPT_ID = "handy_enhancer_v2_bridge"
 
 _enabled_checker: Callable[[], bool] = lambda: True
+_toggle_handler: Callable[[bool | None], bool] | None = None
 _hud_notifier: Callable[[str, str, int], None] | None = None
 _server_instance: ThreadingHTTPServer | None = None
 
@@ -38,10 +39,12 @@ _server_instance: ThreadingHTTPServer | None = None
 def set_proxy_callbacks(
     is_enabled_fn: Callable[[], bool],
     hud_notify_fn: Callable[[str, str, int], None] | None = None,
+    toggle_enabled_fn: Callable[[bool | None], bool] | None = None,
 ) -> None:
-    global _enabled_checker, _hud_notifier
+    global _enabled_checker, _hud_notifier, _toggle_handler
     _enabled_checker = is_enabled_fn
     _hud_notifier = hud_notify_fn
+    _toggle_handler = toggle_enabled_fn
 
 
 def _extract_transcript_from_messages(messages: list[dict[str, Any]]) -> str:
@@ -144,6 +147,11 @@ class _OpenAIProxyHandler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         path = self.path.split("?", 1)[0].rstrip("/")
+        if path == "/api/toggle":
+            new_state = _toggle_handler(None) if _toggle_handler else _enabled_checker()
+            self._send_json(200, {"enabled": bool(new_state)})
+            return
+
         if path == "/api/enhance":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -376,15 +384,15 @@ def configure_handy_bridge(
                 )
             s["post_process_selected_prompt_id"] = HANDY_PROMPT_ID
 
-            # 3. Map user's primary Left Ctrl + Left Shift directly to `transcribe_with_post_process`
-            # so 1-step dictation automatically runs AI post-processing!
+            # 3. Separate Handy shortcuts cleanly:
+            #    - Handy ONLY (raw speech): Left Ctrl + Left Shift (`ctrl_left+shift_left`)
+            #    - Handy + Enhancer (AI):   Left Ctrl + Left Alt + Left Shift (`ctrl_left+alt_left+shift_left`)
             bindings = s.setdefault("bindings", {})
             t_raw = bindings.get("transcribe")
             t_pp = bindings.get("transcribe_with_post_process")
             if isinstance(t_raw, dict) and isinstance(t_pp, dict):
-                if t_raw.get("current_binding") == "ctrl_left+shift_left":
-                    t_pp["current_binding"] = "ctrl_left+shift_left"
-                    t_raw["current_binding"] = "ctrl+shift+space"
+                t_raw["current_binding"] = "ctrl_left+shift_left"
+                t_pp["current_binding"] = "ctrl_left+alt_left+shift_left"
 
             # 4. Also sync dictionary custom_words into Handy's ASR vocabulary
             snap = dictionary.snapshot()
@@ -397,9 +405,8 @@ def configure_handy_bridge(
             t_raw = bindings.get("transcribe")
             t_pp = bindings.get("transcribe_with_post_process")
             if isinstance(t_raw, dict) and isinstance(t_pp, dict):
-                if t_pp.get("current_binding") == "ctrl_left+shift_left":
-                    t_raw["current_binding"] = "ctrl_left+shift_left"
-                    t_pp["current_binding"] = "ctrl+shift+space"
+                t_raw["current_binding"] = "ctrl_left+shift_left"
+                t_pp["current_binding"] = "ctrl+shift+space"
 
         tmp = handy_settings_path + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:

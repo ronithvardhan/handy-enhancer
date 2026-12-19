@@ -184,10 +184,16 @@ def enhance_text_pipeline(
     """
     t0 = time.perf_counter()
     active_ctx = ctx or capture_active_context()
-    # Use single-pass AI Intent Brain ("auto_brain") whenever in Auto mode without explicit override
-    use_auto_brain = (override_mode is None) and (settings.get("active_mode", "auto") == "auto")
+    # Hard safety rule: Communication apps (WhatsApp, Slack, Discord, Gmail, etc.) ALWAYS stay in
+    # `clean_dictation` so casual chat is NEVER converted into an AI prompt!
+    is_comm_app = active_ctx.domain == "communication"
+    use_auto_brain = (
+        (override_mode is None)
+        and (settings.get("active_mode", "auto") == "auto")
+        and (not is_comm_app)
+    )
     prompt_mode = "auto_brain" if use_auto_brain else (override_mode or active_ctx.effective_mode)
-    mode = active_ctx.effective_mode if use_auto_brain else prompt_mode
+    mode = "clean_dictation" if (is_comm_app and override_mode is None) else (active_ctx.effective_mode if use_auto_brain else prompt_mode)
 
     if not raw_text or not raw_text.strip():
         return {

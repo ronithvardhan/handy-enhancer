@@ -236,6 +236,17 @@ class TestHandyEnhancerV2(unittest.TestCase):
         self.assertNotIn("how are you", res_brain_prompt["text"].lower(), f"Brain failed to strip greeting: {res_brain_prompt['text']}")
         self.assertIn("E-Cell", res_brain_prompt["text"])
 
+        # Case C3: WhatsApp small talk MUST stay clean_dictation (never turned into AI prompt!)
+        wa_ctx = AppContext(4, "whatsapp.root.exe", "WhatsApp", "communication", "WhatsApp", "clean_dictation", False)
+        res_wa = enhance_text_pipeline(
+            "um hey bro i was just checking my website ideas and talking to myself how are u doing",
+            ctx=wa_ctx,
+            source="test",
+            override_mode=None,
+        )
+        self.assertEqual(res_wa["mode"], "clean_dictation", f"WhatsApp leaked out of clean_dictation: {res_wa}")
+        self.assertFalse(res_wa["text"].lower().startswith(("explain", "build", "create")), f"WhatsApp converted to AI prompt: {res_wa['text']}")
+
         # Case D: Local OpenAI Proxy (/v1/models and /v1/chat/completions with Handy Transcript wrapper)
         extracted = _extract_transcript_from_messages(
             [{"role": "user", "content": "Clean this:\n\nTranscript:\num deploy anti-gravity to vercel"}]
