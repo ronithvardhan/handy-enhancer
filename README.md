@@ -1,351 +1,187 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="Handy Enhancer Banner" width="100%"/>
+  <img src="assets/banner.jpg" alt="Handy Enhancer v3.0 Banner" width="100%"/>
 </p>
 
-<h1 align="center">🎙️ Handy Enhancer</h1>
+<h1 align="center">🎙️ Handy Enhancer v3.0</h1>
 
 <p align="center">
-  <strong>Turn messy voice transcriptions into perfect AI prompts — locally, privately, for free.</strong>
+  <strong>Open-source, 100% local Wispr Flow alternative — Single-Pass AI Intent Brain, Zero-Click Handy Integration, 24h Web Dashboard, and Sub-Second RTX Latency ($0 forever).</strong>
 </p>
 
 <p align="center">
-  <a href="#-quickstart"><img src="https://img.shields.io/badge/Setup-5_Minutes-2ECC71?style=for-the-badge" alt="Setup Time"/></a>
-  <a href="#-how-it-works"><img src="https://img.shields.io/badge/Cost-$0_Forever-2ECC71?style=for-the-badge" alt="Cost"/></a>
-  <a href="#-tech-stack"><img src="https://img.shields.io/badge/Privacy-100%25_Local-2ECC71?style=for-the-badge" alt="Privacy"/></a>
-  <img src="https://img.shields.io/badge/Platform-Windows-blue?style=for-the-badge" alt="Platform"/>
-  <img src="https://img.shields.io/badge/Python-3.10+-yellow?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
+  <a href="https://github.com/ronithvardhan/handy-enhancer/releases/latest"><img src="https://img.shields.io/badge/Version-3.0.0-2ECC71?style=for-the-badge" alt="Version 3.0.0"/></a>
+  <a href="https://github.com/ronithvardhan/handy-enhancer/archive/refs/heads/master.zip"><img src="https://img.shields.io/badge/Download-ZIP-89B4FA?style=for-the-badge" alt="Download ZIP"/></a>
+  <a href="#-step-by-step-installation-any-windows-pc"><img src="https://img.shields.io/badge/Setup-5_Minutes-F9E2AF?style=for-the-badge" alt="Setup Time"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_Open_Source-CBA6F7?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
 ---
 
-## 🧠 The Problem
+## 🧠 What Is Handy Enhancer v3.0?
 
-You use **[Handy](https://github.com/KhushrajRathod/HandyAI)** for voice dictation — it's open-source, offline, and free. But Whisper gives you *raw* transcription:
+Voice dictation tools like **[Handy](https://handy.computer)** transcribe speech locally for free, but raw speech is messy (*"hello hi how are you doing um basically i want to like build a website..."*). Cloud tools like **Wispr Flow** cost $15/month and upload your voice to external servers.
 
-> "um so basically i want to like understand how uh transformers work in deep learning you know like the attention thing"
+**Handy Enhancer v3.0** runs **100% locally on your computer** via Ollama and gives your voice dictation a real **AI Intent Brain**:
 
-Meanwhile, tools like **Wispr Flow** ($15/month, cloud-based) magically transform your voice into polished AI prompts. But they cost money and send your voice to their servers.
-
-**What if you could have Wispr Flow's intelligence with Handy's privacy — at $0?**
-
-That's Handy Enhancer.
-
----
-
-## ✨ What It Does
-
-Handy Enhancer sits silently in your system tray. After Handy pastes your raw voice transcription into any app (ChatGPT, Claude, Gemini, Notepad — anything), you press **one hotkey** and it:
-
-1. 🎯 **Grabs** the raw text from the active input field
-2. 🧹 **Strips** filler words ("um", "uh", "like", "basically", "you know")
-3. ✍️ **Restructures** into a clean, well-formed prompt
-4. 📋 **Replaces** the messy text with the polished version — in-place
-
-All in ~5 seconds. All on your machine. No internet needed.
-
-### Before & After
-
-| Raw Voice (Handy + Whisper) | Enhanced (Handy Enhancer) |
-|:---|:---|
-| *"um so basically i want to like understand how uh transformers work in deep learning you know like the attention thing"* | *"Explain the core principles of the Transformer architecture within deep learning, focusing on the self-attention mechanism and its role in processing sequential data."* |
-| *"hey can you like write me a python script that uh takes a csv file and like cleans it up removes duplicates and stuff"* | *"Write a Python script that reads a CSV file, removes duplicate rows, and outputs the cleaned data to a new file."* |
-| *"so i was thinking about building like a to do app but with like ai features you know like auto categorization and stuff like that"* | *"Design a to-do application with AI-powered features, including automatic task categorization and intelligent organization."* |
+- **🧠 Single-Pass AI Intent Brain (`auto_brain`)**: Reads what you actually said and automatically routes it into one of 3 modes in **one single LLM call** (~350–550 ms):
+  1. **`Prompt Architect`** *(AI/IDE tasks)*: Strips small-talk greetings & mic-checks (`"hello hi how are you doing"`), removes fillers, and outputs a crisp imperative technical prompt — **never answers the prompt**.
+  2. **`Clean Dictation`** *(Chats, Emails, Human replies)*: Keeps natural greetings/voice, removes fillers, and resolves **mid-sentence self-corrections** (`"meet at 4 pm wait no 5:30 pm"` → `"meet at 5:30 PM"`).
+  3. **`Structured Notes`** *(Obsidian, Notion, Docs)*: Converts spoken thoughts into clean Markdown bullets or headings.
+- **⚡ Zero-Click 1-Step Handy Integration (`127.0.0.1:11435/v1`)**: Hooks directly into Handy v0.9.7's built-in Custom Post-Processor. Hold **`Left Ctrl + Left Shift`** → speak → release → polished text pastes **once cleanly**.
+- **⌨️ Manual Rewrite & Instant Undo Hotkeys**:
+  - **`Right Shift + Left Ctrl`**: Rewrite highlighted text (or active prompt box) in any app while preserving your original clipboard.
+  - **`Ctrl + Alt + Z`**: Instantly undo the last enhancement.
+- **🌐 Local Web Dashboard (`http://127.0.0.1:11435/dashboard`)**:
+  - **Prompt Playground** to test prompts and modes directly.
+  - Side-by-side **Raw vs. Enhanced** feed with latency, backend, brain route (`auto→prompt_architect`), and **Error/Fallback Inspector**.
+  - **24-Hour Auto-Delete**: History automatically purges entries older than 24 hours for privacy.
+- **📖 Personal Dictionary & Voice Snippets**: Custom entity spellings + voice macros (`"insert my github"` → your URL) synced directly to Handy's local ASR vocabulary.
+- **🚀 Optional Hybrid Cloud Turbo**: 100% local Ollama by default (`qwen2.5:3b`), with an optional Groq/Gemini API toggle in Control Center (auto-falls back to local Ollama offline).
 
 ---
 
-## 🚀 Quickstart
+## 📥 Download Handy Enhancer v3.0
 
-### Prerequisites
+Choose either method:
 
-| Requirement | Why |
-|:---|:---|
-| **Python 3.10+** | Runtime |
-| **[Ollama](https://ollama.com)** | Runs the local LLM |
-| **[Handy](https://github.com/KhushrajRathod/HandyAI)** | Voice transcription (or any voice-to-text tool) |
+1. **Direct ZIP Download (No Git Required)**:
+   - 👉 [**Download Handy Enhancer v3.0.0 (ZIP)**](https://github.com/ronithvardhan/handy-enhancer/archive/refs/heads/master.zip) or grab a tagged archive from [**Releases**](https://github.com/ronithvardhan/handy-enhancer/releases).
+   - Extract the ZIP anywhere (e.g., `C:\Users\<YourName>\handy-enhancer`).
+2. **Git Clone**:
+   ```powershell
+   git clone https://github.com/ronithvardhan/handy-enhancer.git
+   cd handy-enhancer
+   ```
 
-### Step 1 — Install Ollama & Pull the Model
+---
 
-```bash
-# Install Ollama from https://ollama.com, then:
-ollama pull gemma3:4b
-```
+## 🛠️ Step-by-Step Installation (Any Windows PC)
 
-> **Why `gemma3:4b`?** It's fast (~5s on most hardware), tiny (~2.5GB), and smart enough for prompt cleanup. You can swap it for any model in `config.py`.
+This open-source guide works on any Windows 10 / 11 machine.
 
-### Step 2 — Clone & Setup
+### Step 1 — Install Prerequisites (3 Free Tools)
 
-```bash
-git clone https://github.com/ronithvardhan/handy-enhancer.git
+1. **Python 3.10+** — Download from [python.org/downloads](https://www.python.org/downloads/).
+   > ⚠️ During installation, check **"Add Python to PATH"**.
+2. **Ollama** (Local LLM engine) — Download and install from [ollama.com](https://ollama.com).
+3. **Handy** (Optional, for 1-step voice dictation) — Download from [handy.computer](https://handy.computer).
+   > Note: Handy Enhancer also works standalone without Handy using **`Right Shift + Left Ctrl`** on any text!
+
+---
+
+### Step 2 — Run Setup (Choose Option A or Option B)
+
+#### Option A: 1-Click Automated Setup (Recommended for Everyone)
+1. Open the extracted `handy-enhancer` folder.
+2. Double-click **`setup.bat`**.
+3. Wait 1–2 minutes while it automatically:
+   - Creates an isolated Python `venv`
+   - Installs dependencies (`requirements.txt`)
+   - Pulls the fast local `qwen2.5:3b` model (~1.9 GB) via Ollama
+   - Launches Handy Enhancer silently in your system tray
+   - Opens the live Web Dashboard at `http://127.0.0.1:11435/dashboard`!
+
+#### Option B: Manual Terminal Setup (For Developers)
+```powershell
 cd handy-enhancer
 
-# Create virtual environment
+# 1. Create and activate virtual environment
 python -m venv venv
-.\venv\Scripts\Activate    # Windows
+.\venv\Scripts\Activate.ps1
 
-# Install dependencies
+# 2. Install Python dependencies
 pip install -r requirements.txt
-```
 
-### Step 3 — Run
+# 3. Pull the default local model
+ollama pull qwen2.5:3b
 
-```bash
-# Make sure Ollama is running
-ollama serve
-
-# Launch the tray app
+# 4. Run Handy Enhancer
 python main.py
 ```
 
-A **green microphone icon** 🟢 appears in your system tray. You're ready.
+---
 
-### Step 4 — Use It
+### Step 3 — Connect Handy for Zero-Click 1-Step Mode (Optional, 1 Click)
 
-1. Speak using Handy → it pastes raw text into your chat app
-2. Press **`Ctrl+Shift+E`**
-3. Wait ~5 seconds
-4. ✨ Raw text is replaced with a polished prompt
+1. Look for the **green microphone icon** 🟢 in your Windows System Tray (bottom-right taskbar).
+2. Right-click the icon → click **⚙️ Control Center**.
+3. In the **⚡ General & Speed** tab, click **Connect Handy Bridge**.
+   - Automatically configures Handy's `Custom` post-processor to `http://127.0.0.1:11435/v1`.
+   - Maps **`Left Ctrl + Left Shift`** directly to Handy's *Transcribe with Post-Processing* shortcut.
+   - Syncs your Personal Dictionary terms into Handy's ASR vocabulary.
+   - Creates a backup (`settings_store.json.bak`) automatically before touching Handy's config.
 
 ---
 
-## 🏗️ How It Works
+### Step 4 — Auto-Start on Windows Login (Optional)
 
-```
-┌─────────────┐     ┌──────────────────┐     ┌───────────────────┐
-│  You Speak   │────▶│  Handy + Whisper  │────▶│  Raw text pasted  │
-│  🎤          │     │  (transcription)  │     │  in ChatGPT etc.  │
-└─────────────┘     └──────────────────┘     └────────┬──────────┘
-                                                       │
-                                            Press Ctrl+Shift+E
-                                                       │
-                                              ┌────────▼──────────┐
-                                              │  Handy Enhancer    │
-                                              │  (system tray app) │
-                                              ├────────────────────┤
-                                              │ 1. Ctrl+A → Ctrl+C │
-                                              │    (grab raw text)  │
-                                              │ 2. Send to Ollama   │
-                                              │    (local LLM)      │
-                                              │ 3. Get enhanced     │
-                                              │    prompt back       │
-                                              │ 4. Ctrl+V           │
-                                              │    (replace text)    │
-                                              └────────┬──────────┘
-                                                       │
-                                              ┌────────▼──────────┐
-                                              │  ✅ Clean prompt   │
-                                              │  in your chat app  │
-                                              └───────────────────┘
-```
-
-The enhancer works by:
-- **Selecting** the text in whatever input you're focused on (`Ctrl+A`)
-- **Copying** it to the clipboard (`Ctrl+C`)
-- Sending it to a **local LLM** (Ollama) with a carefully engineered system prompt
-- **Pasting** the enhanced version back over the selected text (`Ctrl+V`)
-
-No cloud. No API keys. No subscriptions. Everything runs on your machine.
-
----
-
-## 📁 Project Structure
-
-```
-handy-enhancer/
-├── main.py               # System tray app + hotkey listener
-├── enhancer.py           # Core: grab text → enhance → replace
-├── ollama_client.py      # Ollama REST API wrapper
-├── prompt_templates.py   # System prompt for the LLM
-├── config.py             # Hotkey, model, timing settings
-├── launch.vbs            # Silent launcher (no console window)
-├── requirements.txt      # Python dependencies
-└── assets/               # Images for README
-```
-
-| Module | Responsibility |
-|:---|:---|
-| **`main.py`** | Creates system tray icon (green mic), registers `Ctrl+Shift+E` hotkey, manages enable/disable toggle |
-| **`enhancer.py`** | The brain — grabs text from active input, sends to Ollama, replaces with enhanced version |
-| **`ollama_client.py`** | Thin wrapper around Ollama's REST API (`/api/chat`). Handles timeouts, connection errors, graceful fallbacks |
-| **`prompt_templates.py`** | The system prompt that instructs the LLM to act as a "silent prompt-engineering engine" |
-| **`config.py`** | One place to change hotkey, model, or paste delay |
-
----
-
-## ⚙️ Configuration
-
-Edit [`config.py`](config.py) to customize:
-
-```python
-# Global hotkey to trigger enhancement
-HOTKEY = "ctrl+shift+e"
-
-# Ollama model to use (any Ollama model works)
-OLLAMA_MODEL = "gemma3:4b"
-
-# Delay before simulating paste (increase if paste is unreliable)
-PASTE_DELAY = 0.1
-```
-
-### Alternative Models
-
-| Model | Size | Speed | Quality |
-|:---|:---|:---|:---|
-| `gemma3:1b` | ~1GB | ⚡ Fastest | Good for simple cleanup |
-| **`gemma3:4b`** | **~2.5GB** | **⚡ Fast** | **Best balance (default)** |
-| `llama3.2:3b` | ~2GB | ⚡ Fast | Great alternative |
-| `mistral:7b` | ~4GB | 🔄 Medium | Higher quality |
-| `gemma3:12b` | ~7GB | 🐢 Slower | Best quality |
-
-Switch models by changing `OLLAMA_MODEL` in `config.py` and pulling the model:
-```bash
-ollama pull llama3.2:3b
-```
-
----
-
-## 🖥️ Auto-Start on Boot (Windows)
-
-Want Handy Enhancer to launch automatically when you log in?
-
-### Option A — Use the included launcher
-
-The repo includes `launch.vbs`, a silent Windows launcher. Create a shortcut to it in your Startup folder:
+Run this once in PowerShell inside the `handy-enhancer` folder to start Handy Enhancer silently every time you turn on your PC:
 
 ```powershell
 $startupDir = [Environment]::GetFolderPath('Startup')
-$shortcutPath = Join-Path $startupDir "Handy Enhancer.lnk"
-$WScriptShell = New-Object -ComObject WScript.Shell
-$shortcut = $WScriptShell.CreateShortcut($shortcutPath)
-$shortcut.TargetPath = "$env:USERPROFILE\handy-enhancer\launch.vbs"
-$shortcut.WorkingDirectory = "$env:USERPROFILE\handy-enhancer"
-$shortcut.Description = "Handy Enhancer - Voice prompt enhancer"
+$shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut("$startupDir\Handy Enhancer.lnk")
+$shortcut.TargetPath = (Resolve-Path ".\launch.vbs").Path
+$shortcut.WorkingDirectory = (Get-Location).Path
+$shortcut.Description = "Handy Enhancer v3.0"
 $shortcut.Save()
 ```
 
-### Option B — Manual shortcut
+---
 
-1. Press `Win+R`, type `shell:startup`, hit Enter
-2. Right-click → New → Shortcut
-3. Target: `C:\Users\<you>\handy-enhancer\launch.vbs`
+## 🎮 Daily Controls & Shortcuts
 
-### Removing Auto-Start
+| Action | Shortcut / Access | What Happens |
+|---|---|---|
+| **1-Step Voice Enhance** | **`Left Ctrl + Left Shift`** *(via Handy)* | Speak → release → AI Brain classifies & pastes enhanced text directly |
+| **Rewrite Text Anywhere** | **`Right Shift + Left Ctrl`** | Rewrites highlighted text (or active prompt box) without overwriting your clipboard |
+| **Instant Undo** | **`Ctrl + Alt + Z`** | Reverts the last enhancement back to original text |
+| **24h Web Dashboard** | `http://127.0.0.1:11435/dashboard` *(or Tray → 🌐 Open Dashboard)* | Test prompts, inspect Raw vs. Enhanced, check errors/latencies |
+| **Customize Everything** | Tray → **⚙️ Control Center** | Change models, hotkeys, dictionary, snippets, app overrides, Hybrid Cloud API |
+| **1-Click Restart** | Double-click **`Restart_Handy_Enhancer.bat`** | Cleanly restarts the background daemon and opens the Dashboard |
+
+---
+
+## 📁 Project Architecture
+
+| Module | Responsibility |
+|---|---|
+| [`main.py`](main.py) | System tray daemon, Win32 single-instance mutex, VRAM boot warmup, Ollama `db.sqlite` model-path auto-detection |
+| [`prompt_templates.py`](prompt_templates.py) | Single-Pass AI Intent Brain (`auto_brain`), 3 intent modes, `<raw_transcript>` XML sandboxing, anti-answer guardrails, `<3 ms` fast-path |
+| [`ollama_client.py`](ollama_client.py) | Persistent HTTP session Ollama client (`keep_alive: -1`, `num_ctx: 1024`), 404 model fallback, optional Hybrid Cloud Turbo |
+| [`local_proxy.py`](local_proxy.py) | Local OpenAI-compatible proxy (`127.0.0.1:11435/v1`), Dashboard REST API (`/api/history`, `/api/enhance`), 1-click Handy bridge |
+| [`dashboard.py`](dashboard.py) | Zero-dependency dark-mode Web Dashboard (`http://127.0.0.1:11435/dashboard`) |
+| [`win_hotkeys.py`](win_hotkeys.py) | Hybrid Win32 `RegisterHotKey` + stateless `GetAsyncKeyState` `WH_KEYBOARD_LL` hotkey engine |
+| [`enhancer.py`](enhancer.py) | Fast `GetClipboardSequenceNumber()` selection rewrite, async clipboard restore, Undo |
+| [`app_context.py`](app_context.py) | `<3 ms` foreground process & window-title profiler (Antigravity, Cursor, VS Code, browsers, WhatsApp, Obsidian) |
+| [`dictionary.py`](dictionary.py) | Personal entity replacements, voice snippets, and Handy ASR `custom_words` sync |
+| [`prompt_history.py`](prompt_history.py) | 24-hour auto-expiring history store + 30-min domain-scoped LLM memory + Undo buffer |
+| [`hud.py`](hud.py) & [`settings_ui.py`](settings_ui.py) | Thread-safe single-queue dark floating HUD (`WS_EX_NOACTIVATE`) & 4-tab Control Center GUI |
+| [`setup.bat`](setup.bat) & [`Restart_Handy_Enhancer.bat`](Restart_Handy_Enhancer.bat) | 1-click installer and 1-click restart utilities |
+| [`tests/test_suite.py`](tests/test_suite.py) | Automated unit + live Ollama adversarial & proxy test suite |
+
+---
+
+## 🔧 Troubleshooting
+
+| Issue | Fix |
+|---|---|
+| **Dashboard says "Can't connect"** | Double-click `Restart_Handy_Enhancer.bat` — starts the tray daemon and opens the Dashboard. |
+| **First dictation after boot is slow** | Ollama loads the model into GPU VRAM once at startup (`keep_alive: -1`). Every subsequent prompt runs in ~300–550 ms. |
+| **Low VRAM laptop (< 4 GB GPU)** | Open **⚙️ Control Center** → switch model to `qwen2.5:1.5b` (`ollama pull qwen2.5:1.5b`), or enable **Hybrid Cloud** with a free Groq API key. |
+| **Run automated self-tests** | `.\venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v` |
+
+---
+
+## 🤝 Contributing & Open-Source License
+
+This project and setup guide are **100% open source** under the **[MIT License](LICENSE)**. Fork, customize, share, or open a Pull Request anytime:
 
 ```powershell
-Remove-Item "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\Handy Enhancer.lnk"
+git checkout -b feature/my-improvement
+git commit -m "Add my improvement"
+git push origin feature/my-improvement
 ```
 
----
-
-## 🔧 System Tray Features
-
-Once running, look for the **green microphone icon** in your system tray:
-
-| Action | What Happens |
-|:---|:---|
-| **Right-click → ✅ Enabled** | Toggle enhancer on/off (icon turns grey when disabled) |
-| **Right-click → Quit** | Shut down the app |
-| **Double-click icon** | Quick toggle on/off |
-| **Balloon notifications** | Toast alerts for "Enhancing…", "✅ Done", errors |
-
----
-
-## 🤔 FAQ
-
-<details>
-<summary><strong>Does this work without Handy?</strong></summary>
-
-Yes! Handy Enhancer works with **any text in any input field**. You can type messy text manually, or use any voice-to-text tool. Just make sure the text is in a focused input box when you press the hotkey.
-</details>
-
-<details>
-<summary><strong>Why not just intercept the clipboard automatically?</strong></summary>
-
-Handy's copy→paste cycle happens in milliseconds. Reliably intercepting it without race conditions would require forking Handy's source. A manual hotkey trigger is simple, predictable, and works 100% of the time.
-</details>
-
-<details>
-<summary><strong>Why Ctrl+A? Won't it select the whole page?</strong></summary>
-
-In web-based chat apps (ChatGPT, Claude, Gemini), `Ctrl+A` inside the message input textarea selects only that textarea's content — not the full page. This is standard browser behavior.
-</details>
-
-<details>
-<summary><strong>Can I change the hotkey?</strong></summary>
-
-Yes! Edit `HOTKEY` in `config.py`. The `keyboard` library supports any combo like `"ctrl+alt+e"`, `"f9"`, `"ctrl+shift+space"`, etc.
-</details>
-
-<details>
-<summary><strong>What if Ollama is slow on my machine?</strong></summary>
-
-Try a smaller model like `gemma3:1b`. If you have a GPU, Ollama will use it automatically. You can also increase the timeout in `ollama_client.py` (default: 30 seconds).
-</details>
-
-<details>
-<summary><strong>Is this truly private?</strong></summary>
-
-100%. Ollama runs models locally on your hardware. No data leaves your machine. No API keys, no accounts, no telemetry.
-</details>
-
----
-
-## 🛠️ Tech Stack
-
-| Component | Choice | Why |
-|:---|:---|:---|
-| LLM Runtime | [Ollama](https://ollama.com) | Dead-simple local LLM server |
-| Default Model | `gemma3:4b` | Fast, small, smart enough |
-| Language | Python 3.10+ | Ecosystem + rapid prototyping |
-| Hotkey | [`keyboard`](https://github.com/boppreh/keyboard) | Global hotkey hooks on Windows |
-| System Tray | [`pystray`](https://github.com/moses-palmer/pystray) | Cross-platform tray icons |
-| Clipboard | [`pyperclip`](https://github.com/asweigart/pyperclip) | Simple clipboard read/write |
-| Icon Gen | [Pillow](https://python-pillow.org/) | Dynamic tray icon creation |
-
----
-
-## 💸 Wispr Flow vs Handy Enhancer
-
-| Feature | Wispr Flow | Handy Enhancer |
-|:---|:---|:---|
-| **Price** | $15/month | **Free forever** |
-| **Privacy** | Cloud-based | **100% local** |
-| **Internet** | Required | **Not needed** |
-| **Quality** | Excellent | Great (tunable via model) |
-| **Speed** | ~2s | ~5s (depends on hardware) |
-| **Open Source** | No | **Yes** |
-| **Customizable** | No | **Fully** (prompts, models, hotkey) |
-
----
-
-## 🤝 Contributing
-
-This project was born from a simple itch: *"Why am I paying $15/month for something a local LLM can do?"*
-
-If you've got ideas to make it better:
-
-1. Fork the repo
-2. Create a feature branch (`git checkout -b feature/amazing-idea`)
-3. Commit your changes (`git commit -m 'Add amazing idea'`)
-4. Push to the branch (`git push origin feature/amazing-idea`)
-5. Open a Pull Request
-
-Some ideas for contributions:
-- 🐧 Linux / macOS support
-- 🎨 Custom tray icon themes
-- 📝 Multiple prompt templates (code mode, email mode, etc.)
-- 🔄 Auto-detect when Handy finishes pasting
-- 📊 Enhancement history/log viewer
-
----
-
-## 📜 License
-
-MIT — do whatever you want with it.
-
----
-
 <p align="center">
-  <strong>Built with 🎤 and ☕ by <a href="https://github.com/ronithvardhan">Ronith Vardhan</a></strong>
-  <br/>
-  <sub>Because good prompts shouldn't cost $15/month.</sub>
+  <strong>Built with 🎙️ by <a href="https://github.com/ronithvardhan">Ronith Vardhan</a></strong>
 </p>

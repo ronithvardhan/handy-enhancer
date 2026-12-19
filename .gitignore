@@ -10,6 +10,15 @@ __pycache__/
 dist/
 build/
 
+# Runtime logs & private local state (never commit user history or API keys)
+*.log
+*.log.*
+*.bak
+*.tmp
+prompt_history.json
+settings.json
+dictionary.json
+
 # IDE
 .vscode/
 .idea/
